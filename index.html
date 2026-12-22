@@ -130,7 +130,7 @@ progress::-webkit-progress-bar{background:#516266}progress::-webkit-progress-val
 <button type="button" id="ampliar" aria-label="Pantalla completa" title="Pantalla completa" hidden>
 <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
 </button>
-<span id="firma">v0.3.3</span>
+<span id="firma">v0.3.3-r1</span>
 </main>
 <p id="aviso" role="status" hidden></p>
 <div id="girar" role="status"><svg viewBox="0 0 84 66" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><rect x="8" y="25" width="66" height="35" rx="7"/><path d="M65 36v13M29 4c11-2 19 1 26 10m-14 0h15V1"/></svg><strong>Girá el teléfono para jugar</strong>El camino se ve mejor en horizontal.</div>
@@ -140,7 +140,7 @@ const $=id=>document.getElementById(id);
 const portada=$('portada'), accion=$('accion'), canvas=$('canvas'), estado=$('estado'), progreso=$('progreso'), ampliar=$('ampliar');
 const tactil=navigator.maxTouchPoints>0 && (matchMedia('(pointer: coarse)').matches || !matchMedia('(any-hover: hover)').matches);
 document.body.classList.toggle('tactil',tactil);
-const base='sierra-1d81cebf40/camino';
+const base='sierra-d05bc20f85/camino';
 let modo='', fase='portada', motor, tope=0, temporizador;
 const compacta=typeof DecompressionStream==='function';
 if(compacta) $('nota').textContent='Primera descarga de hasta 29 MB.';
@@ -225,7 +225,7 @@ window.iniciarCamino=persistente=>{
 };
 function progresoDescarga(bytes,total){
  if(fase!=='cargando') return;
- const porcentaje=Math.min(100,Math.round(100*bytes/(total||(32012415+18056692))));
+ const porcentaje=Math.min(100,Math.round(100*bytes/(total||(32012415+18057140))));
  tope=Math.max(tope,porcentaje);
  progreso.value=tope;
  estado.textContent=tope===100?'Preparando las sierras…':'Cargando el viaje · '+tope+' %';
@@ -254,7 +254,7 @@ accion.onclick=async()=>{
   }
   const config={
    executable:base,mainPack:base+'.pck',canvas:canvas,canvasResizePolicy:2,focusCanvas:false,locale:'es_AR',
-   fileSizes:{[base+'.wasm']:32012415,[base+'.pck']:18056692},
+   fileSizes:{[base+'.wasm']:32012415,[base+'.pck']:18057140},
    args:tactil?['--','--tactil']:[],persistentPaths:['/userfs'],
    onProgress:progresoDescarga,
    onPrintError:msg=>{
